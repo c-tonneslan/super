@@ -6,7 +6,7 @@ import (
 )
 
 type namedBuilder struct {
-	name string
+	typ  *super.TypeNamed
 	vals Builder
 }
 
@@ -14,11 +14,6 @@ func (n *namedBuilder) Write(vec vector.Any) {
 	n.vals.Write(vec.(*vector.Named).Any)
 }
 
-func (n *namedBuilder) Build(sctx *super.Context) vector.Any {
-	vals := n.vals.Build(sctx)
-	typ, err := sctx.LookupTypeNamed(n.name, vals.Type())
-	if err != nil {
-		panic(err)
-	}
-	return vector.NewNamed(typ, vals)
+func (n *namedBuilder) Build() vector.Any {
+	return vector.NewNamed(n.typ, n.vals.Build())
 }

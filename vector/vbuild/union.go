@@ -29,7 +29,7 @@ func (u *unionBuilder) Write(vec vector.Any) {
 	u.builder.Write(vec)
 }
 
-func (u *unionBuilder) Build(sctx *super.Context) vector.Any {
-	d := u.builder.build(sctx)
+func (u *unionBuilder) Build() vector.Any {
+	d := u.builder.build()
 	return vector.NewUnion(u.typ, d.Tags, d.Values)
 }
